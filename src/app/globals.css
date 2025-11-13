@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+}
+
+/* Status Colors */
+.status-planning {
+  color: #1890ff;
+}
+
+.status-in-progress {
+  color: #52c41a;
+}
+
+.status-on-hold {
+  color: #faad14;
+}
+
+.status-completed {
+  color: #52c41a;
+}
+
+.status-cancelled {
+  color: #f5222d;
+}
+
+.priority-low {
+  color: #52c41a;
+}
+
+.priority-medium {
+  color: #faad14;
+}
+
+.priority-high {
+  color: #ff7a45;
+}
+
+.priority-urgent {
+  color: #f5222d;
+}
+
+/* Mobile Bottom Navigation - Add padding for mobile devices */
+@media (max-width: 768px) {
+  /* Page content wrapper padding for bottom nav */
+  body > div:not([class*="bottom-nav"]) {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 16px));
+  }
+}
+

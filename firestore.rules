@@ -1,0 +1,87 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user owns the document
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Projects Collection
+    match /projects/{projectId} {
+      allow read, write: if isAuthenticated() && 
+        (resource == null || resource.data.userId == request.auth.uid);
+    }
+    
+    // Tasks Collection
+    match /tasks/{taskId} {
+      allow read, write: if isAuthenticated() && 
+        (resource == null || resource.data.userId == request.auth.uid);
+    }
+    
+    // Materials Collection
+    match /materials/{materialId} {
+      allow read, write: if isAuthenticated() && 
+        (resource == null || resource.data.userId == request.auth.uid);
+    }
+    
+    // Material Usage Collection
+    match /materialUsage/{usageId} {
+      allow read, write: if isAuthenticated() && 
+        (resource == null || resource.data.userId == request.auth.uid);
+    }
+    
+    // Workers/Team Collection
+    match /workers/{workerId} {
+      allow read, write: if isAuthenticated() && 
+        (resource == null || resource.data.userId == request.auth.uid);
+    }
+    
+    // Time Entries Collection
+    match /timeEntries/{entryId} {
+      allow read, write: if isAuthenticated() && 
+        (resource == null || resource.data.userId == request.auth.uid);
+    }
+    
+    // Expenses Collection
+    match /expenses/{expenseId} {
+      allow read, write: if isAuthenticated() && 
+        (resource == null || resource.data.userId == request.auth.uid);
+    }
+    
+    // Inspections Collection
+    match /inspections/{inspectionId} {
+      allow read, write: if isAuthenticated() && 
+        (resource == null || resource.data.userId == request.auth.uid);
+    }
+    
+    // Documents Collection
+    match /documents/{documentId} {
+      allow read, write: if isAuthenticated() && 
+        (resource == null || resource.data.userId == request.auth.uid);
+    }
+    
+    // Daily Logs Collection
+    match /dailyLogs/{logId} {
+      allow read, write: if isAuthenticated() && 
+        (resource == null || resource.data.userId == request.auth.uid);
+    }
+    
+    // Equipment Collection
+    match /equipment/{equipmentId} {
+      allow read, write: if isAuthenticated() && 
+        (resource == null || resource.data.userId == request.auth.uid);
+    }
+    
+    // Budget Categories Collection
+    match /budgetCategories/{categoryId} {
+      allow read, write: if isAuthenticated() && 
+        (resource == null || resource.data.userId == request.auth.uid);
+    }
+  }
+}
+
